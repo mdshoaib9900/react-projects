@@ -1,10 +1,12 @@
 import React from 'react'
 import { useState } from 'react'
 import { fetchWeatherData } from '../service/useWeatherApi';
+import { weatherDataTranslation } from '../service/weatherDataTranslation';
 export function useWeather() {
     const [weatherData,setWeatherData] =useState("");
     const [loading,setLoading]=useState(false);
     const [error,setError] =useState(null);
+    const [language,setLanguage]=useState("");
     
 
     async function fetchWeather(city) {
@@ -12,7 +14,18 @@ export function useWeather() {
         setError(null);
         try {
             const result=await fetchWeatherData(city);
-            setWeatherData(result);
+            const translated = await weatherDataTranslation(
+            language,
+            result.lat,
+            result.lon
+        );
+        const fullData={
+            ...result,
+            description:translated.description,
+            city:translated.city,
+        }
+
+            setWeatherData(fullData);
         } catch (error) {
             setError(error.message);
         }finally{
@@ -25,6 +38,8 @@ export function useWeather() {
    loading,
    error,
    fetchWeather,
+   language,
+   setLanguage
   }
 }
 
