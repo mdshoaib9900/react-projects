@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useWeather } from "../hooks/useWeather";
-import WeatherCard from "../components/WeatherCard";
-
+import Navbar from "../components/Navbar";
+import WeatherCard from "../components/WeatherCard"
 function Home() {
   const {
     weatherData,
@@ -18,9 +18,10 @@ function Home() {
     fetchWeather(city);
   }
 
+
   return (
     <div className="min-h-screen w-full bg-gradient-to-r from-blue-500 to-indigo-600 flex flex-col items-center justify-start py-10">
-      
+      <Navbar/>
       {/* Heading */}
       <h1 className="text-4xl text-white font-extrabold tracking-wide mb-8 drop-shadow-md">
         Weather Finder
