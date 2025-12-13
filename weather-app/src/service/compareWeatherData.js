@@ -31,6 +31,8 @@ export async function compareWeatherData(city1,city2){
       humidity: data1.main.humidity,
       windSpeed: data1.wind.speed,
       description: data1.weather[0].description,
+      lat: data1.coord.lat,   // ✅ REQUIRED
+      lon: data1.coord.lon, 
     };
 
     const cityData2 = {
@@ -41,6 +43,8 @@ export async function compareWeatherData(city1,city2){
       humidity: data2.main.humidity,
       windSpeed: data2.wind.speed,
       description: data2.weather[0].description,
+      lat: data2.coord.lat,   // ✅ REQUIRED
+      lon: data2.coord.lon, 
     };
 
     return{

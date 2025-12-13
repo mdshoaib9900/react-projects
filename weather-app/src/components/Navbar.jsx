@@ -33,17 +33,6 @@ function Navbar() {
           >
             Comparison
           </NavLink>
-
-          <NavLink
-            to="/aqi"
-            className={({ isActive }) =>
-              `text-white font-medium hover:underline ${
-                isActive ? "underline underline-offset-4" : ""
-              }`
-            }
-          >
-            AQI
-          </NavLink>
         </div>
       </div>
     </nav>
